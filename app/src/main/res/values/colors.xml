@@ -34,7 +34,7 @@
     <color name="mv_input_hint">#A4AAC4</color>
 
     <!-- Black (50% Opacity) -->
-    <color name="mv_overlay_black_50">#80000000</color>
+    <color name="mv_overlay_black_70">#B3000000</color>
 
     <!-- Black (0% Opacity) -->
     <color name="mv_overlay_black_0">#00000000</color>
