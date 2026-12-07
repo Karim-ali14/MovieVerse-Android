@@ -1,4 +1,4 @@
-package com.karimali.movieverse.features.movies.data.models
+package com.karimali.movieverse.features.movies.data.dataSource.remote.dtos
 
 import com.karimali.movieverse.core.common.utils.Constants.IMAGE_BASE_URL
 import com.karimali.movieverse.features.movies.domain.entities.Movie

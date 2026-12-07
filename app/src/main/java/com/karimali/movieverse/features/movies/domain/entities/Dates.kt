@@ -1,4 +1,4 @@
-package com.karimali.movieverse.features.home.domain.entities
+package com.karimali.movieverse.features.movies.domain.entities
 
 data class Dates(
     val maxDate: String?,
