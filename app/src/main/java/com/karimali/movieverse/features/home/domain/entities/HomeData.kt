@@ -1,8 +1,10 @@
 package com.karimali.movieverse.features.home.domain.entities
 
-data class HomeData (
-    val nowPlayingMovie : List<MovieEntity>,
-    val topRatedMovie : List<MovieEntity>,
-    val nowUpcomingMovie : List<MovieEntity>,
-    val nowPopularMovie : List<MovieEntity>,
+import com.karimali.movieverse.features.movies.domain.entities.Movie
+
+data class HomeData(
+    val nowPlaying: List<Movie>,
+    val topRated: List<Movie>,
+    val upcoming: List<Movie>,
+    val popular: List<Movie>,
 )
