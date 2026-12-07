@@ -42,10 +42,9 @@
             android:layout_width="@dimen/icon_size_default"
             android:layout_height="@dimen/icon_size_default"
             android:src="@drawable/ic_stat_notification" />
-
     </LinearLayout>
 
-    <!-- Movie Search -->
+    <!-- Search entry: بيفتح شاشة Search، مش بيتكتب فيه هنا -->
     <com.google.android.material.textfield.TextInputLayout
         android:id="@+id/tilSearch"
         style="@style/Widget.MovieVerse.TextInputLayout"
@@ -53,7 +52,6 @@
         android:layout_height="wrap_content"
         android:layout_marginHorizontal="@dimen/screen_horizontal_padding"
         android:layout_marginTop="@dimen/spacing_md"
-        android:hint="@string/search_movies"
         app:hintEnabled="false"
         app:startIconDrawable="@drawable/ic_search_unselected"
         app:startIconTint="@color/mv_input_stroke_selector"
@@ -66,36 +64,61 @@
             style="@style/Widget.MovieVerse.TextInputEditText"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:clickable="true"
+            android:cursorVisible="false"
+            android:focusable="false"
             android:hint="@string/search_movies"
-            android:imeOptions="actionSearch"
-            android:inputType="text"
             android:maxLines="1" />
-
     </com.google.android.material.textfield.TextInputLayout>
 
-    <!-- Featured Movies Banner -->
-    <androidx.viewpager2.widget.ViewPager2
-        android:id="@+id/vp_banner"
+    <!-- Banner + Sections كلهم جوه الـ RecyclerView ده -->
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/recycler"
         android:layout_width="0dp"
-        android:layout_height="250dp"
-        android:layout_marginHorizontal="@dimen/screen_horizontal_padding"
-        android:layout_marginTop="@dimen/spacing_lg"
+        android:layout_height="0dp"
+        android:layout_marginTop="@dimen/spacing_md"
+        android:clipToPadding="false"
+        android:paddingBottom="@dimen/spacing_lg"
         app:layout_constraintTop_toBottomOf="@id/tilSearch"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
+        tools:itemCount="2"
+        tools:listitem="@layout/movie_section_layout" />
+
+    <ProgressBar
+        android:id="@+id/progressBar"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        app:layout_constraintTop_toTopOf="@id/recycler"
+        app:layout_constraintBottom_toBottomOf="@id/recycler"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent" />
 
-    <com.google.android.material.tabs.TabLayout
+    <LinearLayout
+        android:id="@+id/layoutError"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginTop="@dimen/spacing_lg"
-        android:id="@+id/tabs_indicator"
-        android:background="@android:color/transparent"
-        app:tabBackground="@drawable/tab_indicator_selector"        app:layout_constraintTop_toBottomOf="@id/vp_banner"
+        android:gravity="center"
+        android:orientation="vertical"
+        android:visibility="gone"
+        app:layout_constraintTop_toTopOf="@id/recycler"
+        app:layout_constraintBottom_toBottomOf="@id/recycler"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        />
+        app:layout_constraintEnd_toEndOf="parent">
 
+        <TextView
+            android:id="@+id/tvError"
+            style="@style/TextAppearance.MovieVerse.Body"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content" />
 
-
-
+        <Button
+            android:id="@+id/btnRetry"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/spacing_sm"
+            android:text="@string/retry" />
+    </LinearLayout>
 </androidx.constraintlayout.widget.ConstraintLayout>

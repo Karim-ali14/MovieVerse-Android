@@ -5,7 +5,7 @@
     <gradient
         android:angle="90"
         android:startColor="@color/black"
-        android:centerColor="@color/mv_overlay_black_50"
+        android:centerColor="@color/mv_overlay_black_70"
         android:endColor="@color/mv_overlay_black_0"
         android:type="linear" />
 
