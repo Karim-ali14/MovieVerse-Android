@@ -1,6 +1,6 @@
-package com.karimali.movieverse.features.home.data.models
+package com.karimali.movieverse.features.movies.data.models
 
-import com.karimali.movieverse.features.home.domain.entities.MoviesResponseEntity
+import com.karimali.movieverse.features.movies.domain.entities.MoviesResponse
 
 data class MovieResponseDto(
     val dates: DatesDto?,
@@ -10,8 +10,8 @@ data class MovieResponseDto(
     val total_results: Int?
 )
 
-fun MovieResponseDto.toEntity(): MoviesResponseEntity =
-    MoviesResponseEntity(
+fun MovieResponseDto.toEntity(): MoviesResponse =
+    MoviesResponse(
         page = page ?: 1,
         totalPages = total_pages ?: 1,
         totalResults = total_results ?: 0,

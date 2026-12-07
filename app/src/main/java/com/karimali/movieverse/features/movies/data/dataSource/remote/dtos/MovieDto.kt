@@ -1,7 +1,7 @@
-package com.karimali.movieverse.features.home.data.models
+package com.karimali.movieverse.features.movies.data.models
 
 import com.karimali.movieverse.core.common.utils.Constants.IMAGE_BASE_URL
-import com.karimali.movieverse.features.home.domain.entities.MovieEntity
+import com.karimali.movieverse.features.movies.domain.entities.Movie
 import kotlin.text.orEmpty
 
 data class MovieDto(
@@ -21,8 +21,8 @@ data class MovieDto(
     val vote_count: Int?
 )
 
-fun MovieDto.toEntity(): MovieEntity =
-    MovieEntity(
+fun MovieDto.toEntity(): Movie =
+    Movie(
         id = id ?: 0,
         title = title.orEmpty(),
         overview = overview.orEmpty(),

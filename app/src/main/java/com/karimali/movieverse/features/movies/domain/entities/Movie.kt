@@ -1,6 +1,6 @@
 package com.karimali.movieverse.features.home.domain.entities
 
-data class MovieEntity(
+data class Movie(
     val id: Int? = 0,
     val title: String? = "",
     val overview: String? = "",
