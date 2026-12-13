@@ -35,13 +35,13 @@ class BannerAdapter(
     ) : RecyclerView.ViewHolder(binding.root) {
 
         fun bind(movie: Movie) = with(binding) {
-            mvImg.loadingImageUrl(url = movie.posterUrl)
+            mvImg.loadingImageUrl(url = movie.backdropUrl)
             txtMovieName.text = movie.title
             txtMovieDescription.text = movie.toBannerSubtitle()
             root.setOnClickListener { onMovieClick(movie) }
         }
 
         private fun Movie.toBannerSubtitle(): String =
-            listOfNotNull(releaseDate?.take(4), "★ ${"%.1f".format(rating)}").joinToString(" • ")
+            listOfNotNull(releaseDate?.take(4), "★ $formattedRating").joinToString(" • ")
     }
 }

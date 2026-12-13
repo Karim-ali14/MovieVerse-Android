@@ -60,6 +60,7 @@ fun ImageView.loadingImageUrl(
                 .dontAnimate()
                 .dontTransform()
                 .priority(Priority.HIGH)
+                .onlyRetrieveFromCache(false)
                 .into(this)
         } else {
             Log.i("asdlkfjlskjdf", "$url $placeholder")

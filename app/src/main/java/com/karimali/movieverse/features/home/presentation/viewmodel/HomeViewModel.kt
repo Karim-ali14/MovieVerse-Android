@@ -3,8 +3,10 @@ package com.karimali.movieverse.features.home.presentation.viewmodel
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.karimali.movieverse.core.error.AppResult
+import com.karimali.movieverse.core.error.DomainError
 import com.karimali.movieverse.core.presentation.UiState
-import com.karimali.movieverse.features.home.domain.usecases.GetHomeDataUseCase
+import com.karimali.movieverse.features.home.domain.usecases.ObserveHomeDataUseCase
+import com.karimali.movieverse.features.home.domain.usecases.RefreshHomeDataUseCase
 import com.karimali.movieverse.features.home.presentation.mapper.toHomeItems
 import com.karimali.movieverse.features.home.presentation.model.HomeItem
 import com.karimali.movieverse.features.home.presentation.model.HomeScrollState
@@ -18,24 +20,39 @@ import javax.inject.Inject
 
 @HiltViewModel
 class HomeViewModel @Inject constructor(
-    private val getHomeData: GetHomeDataUseCase
+    private val observeHomeData: ObserveHomeDataUseCase,
+    private val refreshHomeData: RefreshHomeDataUseCase
 ) : ViewModel() {
 
     private val _state = MutableStateFlow<UiState<List<HomeItem>>>(UiState.Loading)
     val state: StateFlow<UiState<List<HomeItem>>> = _state.asStateFlow()
 
     val scrollState = HomeScrollState()
-    private var loadJob: Job? = null
+    private var refreshJob: Job? = null
 
-    init { load() }
+    init {
+        observe()
+        refresh()
+    }
 
-    fun load() {
-        loadJob?.cancel()
-        loadJob = viewModelScope.launch {
-            _state.value = UiState.Loading
-            _state.value = when (val result = getHomeData()) {
-                is AppResult.Success -> UiState.Success(result.data.toHomeItems())
-                is AppResult.Failure -> UiState.Error(result.error)
+    private fun observe() {
+        viewModelScope.launch {
+            observeHomeData().collect { data ->
+                if (!data.isEmpty) _state.value = UiState.Success(data.toHomeItems())
+            }
+        }
+    }
+
+    fun refresh() {
+        refreshJob?.cancel()
+        refreshJob = viewModelScope.launch {
+            if (_state.value !is UiState.Success) _state.value = UiState.Loading
+            val result = refreshHomeData()
+            if (result is AppResult.Success && _state.value !is UiState.Success) {
+                _state.value = UiState.Error(DomainError.Unknown(null))
+            }
+            if (result is AppResult.Failure && _state.value !is UiState.Success) {
+                _state.value = UiState.Error(result.error)
             }
         }
     }
