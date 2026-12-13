@@ -35,6 +35,7 @@ class MovieAdapter(
         fun bind(movie: Movie) = with(binding) {
             imgPoster.loadingImageUrl(url = movie.posterUrl)
             mvName.text = movie.title
+            ratingText.text = movie.formattedRating
             root.setOnClickListener { onMovieClick(movie) }
         }
     }

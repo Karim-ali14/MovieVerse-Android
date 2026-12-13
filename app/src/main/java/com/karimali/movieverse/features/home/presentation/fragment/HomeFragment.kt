@@ -35,22 +35,23 @@ class HomeFragment : BaseFragment<FragmentHomeBinding>(
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+
+    }
+
+    override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
+        super.onViewCreated(view, savedInstanceState)
         homeAdapter = HomeAdapter(
             scrollState = viewModel.scrollState,
             onSeeAllClick = ::onSeeAllClicked,
             onMovieClick = ::onMovieClicked
         )
-    }
-
-    override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
-        super.onViewCreated(view, savedInstanceState)
         binding.recycler.adapter = homeAdapter
         setupClicks()
         observeState()
     }
 
     private fun setupClicks() = with(binding) {
-        btnRetry.setOnClickListener { viewModel.load() }
+        btnRetry.setOnClickListener { viewModel.refresh() }
         etSearch.setOnClickListener { /* TODO: navigate to Search */ }
     }
 
