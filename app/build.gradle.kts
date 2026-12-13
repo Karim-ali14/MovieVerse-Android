@@ -4,6 +4,7 @@ plugins {
     alias(libs.plugins.navigation.safe.args)
     alias(libs.plugins.kotlin.kapt)
     alias(libs.plugins.hilt)
+    alias(libs.plugins.ksp)
 }
 
 android {
@@ -84,5 +85,11 @@ dependencies {
 
     // Paging 3
     implementation(libs.androidx.paging.runtime)
-    implementation(libs.androidx.paging.compose)
+
+    // Room
+    implementation(libs.androidx.room.runtime)
+    implementation(libs.androidx.room.ktx)
+    implementation(libs.androidx.room.paging)
+    ksp(libs.androidx.room.compiler)
+
 }
