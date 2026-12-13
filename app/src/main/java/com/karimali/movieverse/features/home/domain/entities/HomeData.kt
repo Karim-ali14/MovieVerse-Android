@@ -7,4 +7,8 @@ data class HomeData(
     val topRated: List<Movie>,
     val upcoming: List<Movie>,
     val popular: List<Movie>,
-)
+){
+    val isEmpty: Boolean
+        get() = nowPlaying.isEmpty() && topRated.isEmpty() && upcoming.isEmpty() && popular.isEmpty()
+
+}
