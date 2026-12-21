@@ -28,7 +28,7 @@ object Constants {
         R.id.splashFragment,
         R.id.onBoardingFragment,
         R.id.homeFragment,
-        R.id.moreFragment
+        R.id.moreFragment,
         )
 
     val onBoardingList = arrayListOf(

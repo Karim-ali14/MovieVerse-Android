@@ -2,12 +2,15 @@ package com.karimali.movieverse
 
 import android.graphics.Color
 import android.os.Bundle
+import android.view.WindowInsets
 import androidx.activity.SystemBarStyle
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
+import androidx.core.graphics.Insets
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.isVisible
+import androidx.core.view.updatePadding
 import androidx.navigation.NavController
 import androidx.navigation.fragment.NavHostFragment
 import androidx.navigation.ui.AppBarConfiguration
@@ -35,7 +38,7 @@ class MainActivity : AppCompatActivity() {
 
         setContentView(binding.root)
 
-//        setupWindowInsets()
+        setupToolBarWindowInsets()
 
         initNavController()
 
@@ -49,7 +52,7 @@ class MainActivity : AppCompatActivity() {
     private fun setupNavigationVisibility() {
         navController.addOnDestinationChangedListener { _, destination, _ ->
             binding.navBottomView.isVisible = destination.id in Constants.topLevelDestinations
-            binding.toolBar.isVisible = destination.id !in Constants.destinationsWithoutToolBar
+            binding.appBarLayout.isVisible = destination.id !in Constants.destinationsWithoutToolBar
         }
     }
 
@@ -69,16 +72,22 @@ class MainActivity : AppCompatActivity() {
     private fun setupBottomNavBar() {
         setupWithNavController(binding.navBottomView, navController)
     }
+    private var statusBarTop = 0
 
-    private fun setupWindowInsets() {
-        // Handle window insets to ensure UI elements aren't obscured by system bars (status/navigation bars)
-        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main)) { v, insets ->
-            val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
-            // Apply padding to the root view to respect system bar boundaries
-            insets
+    private fun setupToolBarWindowInsets() {
+        ViewCompat.setOnApplyWindowInsetsListener(binding.main) { _, insets ->
+            val bars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
+            statusBarTop = bars.top
+            binding.appBarLayout.updatePadding(top = bars.top)
+            binding.navBottomView.updatePadding(bottom = bars.bottom)
+            updateContentTopPadding()
+            WindowInsetsCompat.CONSUMED
         }
     }
-
+    private fun updateContentTopPadding() {
+        val appBarVisible = binding.appBarLayout.isVisible
+        binding.navHostFragment.updatePadding(top = if (appBarVisible) 0 else statusBarTop)
+    }
     private fun initNavController() {
         // Retrieve the NavHostFragment which contains the navigation graph
         val navHostFragment = supportFragmentManager.findFragmentById(
