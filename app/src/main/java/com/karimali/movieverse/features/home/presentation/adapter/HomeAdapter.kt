@@ -9,7 +9,7 @@ import androidx.recyclerview.widget.RecyclerView
 import androidx.viewpager2.widget.ViewPager2
 import com.karimali.movieverse.databinding.ItemHomeBannerBinding
 import com.karimali.movieverse.databinding.MovieSectionLayoutBinding
-import com.karimali.movieverse.features.home.presentation.mapper.titleRes
+import com.karimali.movieverse.features.movies.presentation.mapper.titleRes
 import com.karimali.movieverse.features.home.presentation.model.HomeItem
 import com.karimali.movieverse.features.home.presentation.model.HomeScrollState
 import com.karimali.movieverse.features.home.presentation.model.SectionScroll

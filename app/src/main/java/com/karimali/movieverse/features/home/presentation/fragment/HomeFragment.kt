@@ -8,6 +8,7 @@ import androidx.fragment.app.viewModels
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
+import androidx.navigation.fragment.findNavController
 import com.karimali.movieverse.R
 import com.karimali.movieverse.core.presentation.UiState
 import com.karimali.movieverse.core.presentation.base.BaseFragment
@@ -75,8 +76,16 @@ class HomeFragment : BaseFragment<FragmentHomeBinding>(
         }
     }
 
-    private fun onSeeAllClicked(category: MovieCategory) { /* TODO */ }
-    private fun onMovieClicked(movie: Movie) { /* TODO */ }
+    private fun onSeeAllClicked(category: MovieCategory) {
+        findNavController().navigate(
+            HomeFragmentDirections.actionHomeFragmentToSeeAllFragment(
+                category
+            )
+        )
+    }
+
+    private fun onMovieClicked(movie: Movie) { /* TODO */
+    }
 
     override fun onDestroyView() {
         binding.recycler.adapter = null  // بيعمل detach للـ holders فتتحفظ الـ scroll states
