@@ -3,6 +3,10 @@ package com.karimali.movieverse.core.ui
 import android.content.Context
 import com.karimali.movieverse.R
 import com.karimali.movieverse.core.error.DomainError
+import com.karimali.movieverse.core.error.DomainException
+
+fun Throwable.toDomainError(): DomainError =
+    (this as? DomainException)?.error ?: DomainError.Unknown(message)
 
 fun DomainError.asMessage(context: Context): String = when (this) {
     DomainError.NoInternet -> context.getString(R.string.error_no_internet)

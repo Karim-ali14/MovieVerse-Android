@@ -12,22 +12,36 @@ import kotlinx.coroutines.flow.Flow
 @Dao
 interface MovieListDao {
 
-    @Query("""
+    @Query(
+        """
         SELECT m.* FROM movies m
         INNER JOIN movie_list_entries e ON m.id = e.movieId
         WHERE e.listKey = :listKey
         ORDER BY e.position
-    """)
+    """
+    )
     fun pagingSource(listKey: String): PagingSource<Int, MovieEntity>
 
-    @Query("""
+    @Query(
+        """
         SELECT m.* FROM movies m
         INNER JOIN movie_list_entries e ON m.id = e.movieId
         WHERE e.listKey = :listKey
         ORDER BY e.position
         LIMIT :limit
-    """)
+    """
+    )
     fun observeTop(listKey: String, limit: Int): Flow<List<MovieEntity>>
+
+    @Query(
+        """
+    SELECT m.* FROM movies m
+    INNER JOIN movie_list_entries e ON m.id = e.movieId
+    WHERE e.listKey = :listKey AND m.title LIKE '%' || :query || '%' ESCAPE '\'
+    ORDER BY e.position
+    """
+    )
+    fun searchPagingSource(listKey: String, query: String): PagingSource<Int, MovieEntity>
 
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun insertEntries(entries: List<MovieListEntryEntity>)

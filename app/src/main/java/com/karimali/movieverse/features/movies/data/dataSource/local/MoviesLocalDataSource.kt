@@ -50,4 +50,13 @@ class MoviesLocalDataSource @Inject constructor(
         )
         keysDao.upsert(RemoteKeysEntity(listKey, nextPage, System.currentTimeMillis()))
     }
+
+    fun searchPagingSource(listKey: String, query: String): PagingSource<Int, MovieEntity> =
+        listDao.searchPagingSource(listKey, query.escapeLike())
+
+    // % و _ و \ ليهم معنى خاص في LIKE، فلازم نعطّلهم
+    private fun String.escapeLike() = this
+        .replace("\\", "\\\\")
+        .replace("%", "\\%")
+        .replace("_", "\\_")
 }
