@@ -21,7 +21,7 @@ fun MovieDto.toEntityOrNull(): MovieEntity? {
     )
 }
 
-fun MovieEntity.toDomain(): Movie {
+fun MovieEntity.toDomainList(): Movie {
     return Movie(
         id = this.id,
         title = this.title ?: "Unknown Title",
@@ -29,7 +29,7 @@ fun MovieEntity.toDomain(): Movie {
         releaseDate = this.releaseDate ?: "",
         backdropUrl = backdropPath?.let { AppRouter.BACKDROP_BASE_URL + it },
         rating = voteAverage,
-        )
+    )
 }
 
 fun MovieDto.toDomainOrNull(): Movie? {
@@ -46,4 +46,5 @@ fun MovieDto.toDomainOrNull(): Movie? {
 }
 
 fun List<MovieDto>.toEntities(): List<MovieEntity> = mapNotNull { it.toEntityOrNull() }
-fun List<MovieEntity>.toDomain(): List<Movie> = map { it.toDomain() }
+fun List<MovieDto>.toDomainList(): List<Movie> = mapNotNull { it.toDomainOrNull() }
+fun List<MovieEntity>.toDomain(): List<Movie> = map { it.toDomainList() }
