@@ -4,11 +4,9 @@ import com.karimali.movieverse.core.utils.safeApiCall
 import com.karimali.movieverse.features.home.domain.entities.HomeData
 import com.karimali.movieverse.features.home.domain.repository.HomeRepository
 import com.karimali.movieverse.features.movies.data.dataSource.local.MoviesLocalDataSource
-import com.karimali.movieverse.features.movies.data.dataSource.local.entity.MovieEntity
 import com.karimali.movieverse.features.movies.data.dataSource.remote.MoviesRemoteDataSource
 import com.karimali.movieverse.features.movies.data.mapper.toDomain
 import com.karimali.movieverse.features.movies.data.mapper.toEntities
-import com.karimali.movieverse.features.movies.data.mapper.toEntityOrNull
 import com.karimali.movieverse.features.movies.domain.entities.Movie
 import com.karimali.movieverse.features.movies.domain.entities.MovieCategory
 import kotlinx.coroutines.async

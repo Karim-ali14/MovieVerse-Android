@@ -13,6 +13,8 @@ object Constants {
 
     const val IMAGE_BASE_URL = "https://image.tmdb.org/t/p/w500"
 
+    const val SPAN_COUNT = 2
+
     val topLevelDestinations = setOf(
         R.id.homeFragment,
         R.id.searchFragment,

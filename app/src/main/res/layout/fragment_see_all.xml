@@ -48,9 +48,10 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layoutManager="androidx.recyclerview.widget.GridLayoutManager"
-        app:spanCount="3"
+        app:spanCount="2"
         tools:itemCount="9"
-        tools:listitem="@layout/item_movie_grid" />
+        tools:listitem="@layout/item_movie_grid"
+        />
 
     <ProgressBar
         android:id="@+id/progressBar"

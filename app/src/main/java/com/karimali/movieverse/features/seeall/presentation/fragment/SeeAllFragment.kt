@@ -12,6 +12,7 @@ import androidx.lifecycle.repeatOnLifecycle
 import androidx.paging.LoadState
 import androidx.recyclerview.widget.GridLayoutManager
 import com.karimali.movieverse.R
+import com.karimali.movieverse.core.common.utils.Constants.SPAN_COUNT
 import com.karimali.movieverse.core.presentation.base.BaseFragment
 import com.karimali.movieverse.core.presentation.base.BindingStrategy
 import com.karimali.movieverse.core.presentation.paging.MoviesLoadStateAdapter
@@ -121,6 +122,4 @@ class SeeAllFragment : BaseFragment<FragmentSeeAllBinding>(
         binding.recycler.adapter = null
         super.onDestroyView()
     }
-
-    private companion object { const val SPAN_COUNT = 2 }
 }

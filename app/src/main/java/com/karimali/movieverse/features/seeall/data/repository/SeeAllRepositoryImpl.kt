@@ -7,7 +7,7 @@ import androidx.paging.PagingData
 import androidx.paging.map
 import com.karimali.movieverse.features.movies.data.dataSource.local.MoviesLocalDataSource
 import com.karimali.movieverse.features.movies.data.dataSource.remote.MoviesRemoteDataSource
-import com.karimali.movieverse.features.movies.data.mapper.toDomain
+import com.karimali.movieverse.features.movies.data.mapper.toDomainList
 import com.karimali.movieverse.features.movies.domain.entities.Movie
 import com.karimali.movieverse.features.movies.domain.entities.MovieCategory
 import com.karimali.movieverse.features.seeall.data.paging.CategoryRemoteMediator
@@ -32,7 +32,7 @@ class SeeAllRepositoryImpl @Inject constructor(
                 if (isSearching) local.searchPagingSource(category.name, query)
                 else local.pagingSource(category.name)
             }
-        ).flow.map { pagingData -> pagingData.map { entity -> entity.toDomain() } }
+        ).flow.map { pagingData -> pagingData.map { entity -> entity.toDomainList() } }
     }
 
     private companion object {
